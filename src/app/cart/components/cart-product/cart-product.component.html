@@ -68,7 +68,10 @@
       </div>
       <div class="text-end md:order-4 md:w-32">
         <p class="text-base font-bold text-gray-900">
-          {{ cartProduct.product.price | tndCurrency }}
+          {{ total | tndCurrency }}
+        </p>
+        <p *ngIf="cartProduct.quantity > 1" class="text-xs text-gray-500">
+          {{ cartProduct.quantity }} × {{ cartProduct.product.price | tndCurrency }}
         </p>
       </div>
     </div>

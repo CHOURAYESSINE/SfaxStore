@@ -1,3 +1,4 @@
+import { NgIf } from '@angular/common';
 import { Component, EventEmitter, Input, OnInit, Output, inject } from '@angular/core';
 import { CartProduct } from '../../../shared/models/cart-product';
 import { TndCurrencyPipe } from '../../../shared/pipes/tnd-currency.pipe';
@@ -6,7 +7,7 @@ import { FavoritesService } from '../../../core/services/favorites.service';
 @Component({
   standalone: true,
   selector: 'app-cart-product',
-  imports: [TndCurrencyPipe],
+  imports: [NgIf, TndCurrencyPipe],
   templateUrl: './cart-product.component.html',
 })
 export class CartProductComponent implements OnInit {
