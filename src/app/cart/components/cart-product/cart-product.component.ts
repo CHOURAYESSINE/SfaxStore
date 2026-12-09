@@ -36,7 +36,7 @@ export class CartProductComponent implements OnInit {
     }
 
     if (result > stock) {
-      result = stock;
+      result = Math.max(stock, 1);
     }
 
     this.cartProduct.quantity = result;
@@ -54,6 +54,10 @@ export class CartProductComponent implements OnInit {
     );
     localStorage.setItem('cart-products', JSON.stringify(filteredCartProducts));
     this.updateCartEvent.emit();
+  }
+
+  get isAtStockLimit(): boolean {
+    return this.cartProduct.quantity >= this.cartProduct.product.stock;
   }
 
   private updateTotal() {
