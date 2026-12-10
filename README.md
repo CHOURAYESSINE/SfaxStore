@@ -271,9 +271,26 @@ firebase deploy
 
 Remarque : Firebase Hosting déploie le front-end Angular. Le back-end .NET doit être lancé localement pendant la démonstration ou hébergé séparément pour une version production complète.
 
-## 👥 Auteur
+## 📊 Gestion de projet (Jira, Git, Xray)
 
-**Yessine Choura**
+Le dossier d'évaluation est dans [`gestion-projet/`](gestion-projet/) : backlog et sprints, tests Xray, résultats réels des tests (15 PASS / 0 FAIL sur `master`), préparation à l'oral et [`RAPPORT.md`](gestion-projet/RAPPORT.md). Projet Jira : KAN. Chaque branche suit `feature/KAN-xx-description`, chaque commit commence par sa clé Jira et chaque fusion dans `master` se fait avec `git merge --no-ff`.
+
+## 🤖 Déclaration d'usage de l'IA
+
+Un assistant IA (Claude, d'Anthropic) a été utilisé pour :
+- rédiger les fichiers de planification (backlog, sous-tâches, cas de test Xray) à partir des tickets Jira existants ;
+- écrire le script de test automatisé (`gestion-projet/qa/`) et proposer les correctifs KAN-16, KAN-17 et KAN-19 ;
+- créer les sous-tâches Jira et mettre à jour leurs statuts depuis le compte de Yessine.
+
+Règles suivies (IA responsable) :
+- tout le code proposé a été relu, compilé (`ng build`) et testé (`ng test`, Playwright) avant la fusion ;
+- les statuts PASS/FAIL viennent uniquement d'exécutions réelles observées, avec captures dans `gestion-projet/preuves/` ;
+- aucune donnée personnelle réelle, aucun mot de passe ni aucune clé dans le dépôt ; aucun mot de passe saisi sur la production ;
+- le travail de chaque membre est poussé avec son propre compte (KAN-16 a été poussé et fusionné par Nour).
+
+## 👥 Équipe
+
+**Yessine Choura** et **Nour Maazoun**
 
 ---
 

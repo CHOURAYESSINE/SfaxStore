@@ -56,3 +56,6 @@ Limites : exécution automatisée sur instance locale (pas sur la production) ; 
 
 ### Historique
 Exécutions précédentes (9 et 10/12, en partie sur la production sans compte) : 13 PASS / 2 FAIL ; KAN-24 corrigé par la PR #2 puis retesté PASS. Détail : dossier du projet `sfaxstore/tests/resultats-xray.md`.
+
+## Régression complète après fusion KAN-16 (master `5f908fe`, 10/12, 18 h 40)
+Après la fusion de la PR #4 de Nour, les 15 tests ont été rejoués par le même script, sur une base locale réinitialisée : **15 PASS / 0 FAIL**. KAN-31 : le bloc « Delivery address » affiche l'adresse de la commande. Preuves : `preuves/regression-5f908fe/` (captures T01–T15 et `results.json`).
