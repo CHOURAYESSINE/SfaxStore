@@ -6,7 +6,7 @@
 - **Tâche 3 – Code et Git** (sprint 2, stories de Yessine sans commit KAN) : KAN-17 (tests unitaires du guard admin) et KAN-19 (filtre par statut, date lisible) sur branches `feature/KAN-xx`, commits `KAN-xx : …`, fusions `--no-ff` « Fusion KAN-xx : … » dans `master`. KAN-18 était déjà fusionnée (PR #3). **KAN-16 (Nour)** : correctif préparé sans être poussé, puis poussé et fusionné par Nour elle-même (PR #4, `5f908fe`).
 - **Tâche 4 – Exécution réelle** des 15 tests (Playwright, instance locale isolée) : premier passage **14 PASS, 1 FAIL** (KAN-31) ; après la fusion de KAN-16, régression complète **15 PASS / 0 FAIL**. `ng test` : 5/5.
 - **Tâche 5** : `validation.md` (20 questions avec l'endroit où cliquer) et plan des 6 diapos.
-- Tâche 6 (bonus IA) : **non faite**, comme demandé.
+- **Tâche 6 – Bonus IA, option A (KAN-78)** : classification du risque de rupture sous 7 jours. Données synthétiques documentées, test séparé de l'entraînement (900 produits) : précision 0,946, rappel 0,934, F1 0,940 pour la classe rupture, contre un F1 de 0,926 pour la règle à seuil. Le modèle est intégré dans `GET /api/stock-risk` (ADMIN) et dans le back-office. Détails : `ia/rupture/RAPPORT_IA.md`.
 
 ## Fichiers créés (`gestion-projet/`)
 | Fichier | Rôle |
@@ -27,38 +27,43 @@ Dans le dossier du projet : `sfaxstore/kan16-nour.bundle` et `sfaxstore/KAN-16-a
 | `feature/KAN-17-tests-acces-admin` | `KAN-17 : tests unitaires du guard d'accès au back-office` | `Fusion KAN-17 : …` (--no-ff) |
 | `feature/KAN-19-filtre-statut-commandes` | `KAN-19 : filtre par statut et date lisible dans les commandes admin` | `Fusion KAN-19 : …` (--no-ff) |
 | `feature/KAN-38-dossier-evaluation` | `KAN-38 : dossier d'évaluation …` | `Fusion KAN-38 : …` (--no-ff) |
+| `feature/KAN-38-maj-resultats-ia` | `KAN-38 : résultats finaux 15/15, état Jira et déclaration d'usage de l'IA dans le README` | `Fusion KAN-38 : …` (--no-ff, `8bc0e11`) |
+| `feature/KAN-78-risque-rupture` | `KAN-78 : classification du risque de rupture sous 7 jours …` | `Fusion KAN-78 : risque de rupture de stock (bonus IA)` (--no-ff, `de58eae`) |
 | `feature/KAN-16-adresse-mes-commandes` | `KAN-16 : afficher l'adresse de livraison dans Mes commandes` | `Fusion KAN-16 : adresse de livraison dans Mes commandes` (PR #4 de Nour, `5f908fe`) |
 
 Aucun rebase, aucun force push, aucun `.env` ni secret commité (`.gitignore` contient `.env*`).
 
 ## Résultats réels
-14 PASS / 1 FAIL au premier passage (KAN-31) ; après la fusion de KAN-16 par Nour (PR #4, `5f908fe`), régression complète : **15 PASS / 0 FAIL**.
+14 PASS / 1 FAIL au premier passage (KAN-31) ; après la fusion de KAN-16 par Nour (PR #4, `5f908fe`), régression complète : **15 PASS / 0 FAIL**. Les 15 tests ont été rejoués sur la branche KAN-78 : 15 PASS, `ng test` 5/5, test du modèle 4/4.
 
 ## Usage de l'IA (IA responsable)
 Un assistant IA (Claude, Anthropic) a aidé à rédiger les fichiers de planification, le script de test et les correctifs. Toutes les sorties ont été exécutées et vérifiées : les statuts PASS/FAIL proviennent d'exécutions réelles observées (captures à l'appui), aucune donnée personnelle réelle n'a été utilisée, et aucun mot de passe n'a été saisi sur la production.
 
-## Déjà fait dans Jira (10/12, 19 h)
-- 36 sous-tâches KAN-39..74 créées (parent, responsable, estimation) : Yessine 17 / 56 h, Nour 19 / 56 h.
-- Les 18 sous-tâches du Sprint 1 (KAN-39..56) et les 6 stories KAN-8..13 sont en Terminé. KAN-16 est en Terminé.
-- Test Plan KAN-35 : 15 tests. KAN-31 rejoué en PASS dans KAN-37.
+## État final de Jira et Xray (10/12, 20 h 30)
+- 36 sous-tâches KAN-39..74 avec parent, responsable et estimation : Yessine 17 / 56 h, Nour 19 / 56 h. Toutes sont en Terminé.
+- **Sprint 1** (KAN-8..13, 21 SP) et **Sprint 2** (KAN-14..19, 22 SP) sont fermés avec toutes leurs cartes en Terminé. Les rapports Vélocité et Burndown sont disponibles et les captures ont été faites par l'équipe pour la diapo 3.
+- Xray : préconditions P1–P3 créées (KAN-75, KAN-76, KAN-77). Test Plan KAN-35 avec 15 tests, exécutions KAN-36 (Sprint 1) et KAN-37 (Sprint 2), 15/15 PASS saisis par l'équipe (KAN-31 : FAIL puis PASS après KAN-16). KAN-35, 36 et 37 sont en Terminé.
+- La DoD KAN-38 est en Terminé. La sous-tâche d'exemple KAN-3 est supprimée.
+- Le bonus IA est suivi par la story **KAN-78** (Epic Administration KAN-7).
+- L'équipe réelle est un **binôme** (Yessine Choura et Nour Maazoun), alors que la grille prévoit 3 membres. Toutes les tâches ont été réparties entre les deux.
 
 ## À faire À LA MAIN
-**Jira**
-1. Supprimer la sous-tâche d'exemple **KAN-3** (« Subtask 2.1 », vide) : ⋯ → *Supprimer*.
-2. **Fermer le Sprint 1** (Tableau → *Terminer le sprint*), puis capturer **Vélocité** et **Burndown** (Rapports) pour la diapo 3.
-3. Démarrer le Sprint 2 ; passer KAN-14, 15, 17, 18, 19 et leurs sous-tâches KAN-57..74 en Terminé ; fermer le Sprint 2 pour une 2e barre de vélocité.
-4. Passer KAN-35, KAN-36, KAN-37 et KAN-38 en Terminé une fois Xray à jour.
+1. Répéter l'oral de 5 minutes : Yessine présente les diapos 1, 4 et 6, Nour les diapos 2, 3 et 5. Ajouter si possible la figure `ia/rupture/matrices_confusion.png` à la diapo des résultats pour le bonus.
 
-**Xray**
-5. Créer les 3 préconditions (P1–P3, voir `xray_plan.md`) et les lier aux tests ; ajouter les étapes depuis `xray_tests.csv`.
-6. Vérifier les 15 statuts : KAN-20..27 dans KAN-36, KAN-28..34 dans KAN-37, tous PASS (KAN-31 : FAIL puis PASS après KAN-16). Capturer la vue de couverture.
-
-**Présentation**
-7. Insérer les captures Vélocité et Burndown dans la diapo 3. Répéter les 5 minutes (Yessine : diapos 1, 4, 6 ; Nour : 2, 3, 5).
-8. Signaler que l'équipe réelle est un binôme (la grille prévoit 3 membres).
-
-## git log --oneline --graph -20 (master après push, 10/12 17 h 45)
+## git log --oneline --graph -20 (master, 10/12 20 h 30)
 ```
+*   de58eae Fusion KAN-78 : risque de rupture de stock (bonus IA)
+|\  
+| * 02b2b86 KAN-78 : classification du risque de rupture sous 7 jours (données synthétiques, validation, API et back-office)
+|/  
+*   8bc0e11 Fusion KAN-38 : résultats finaux 15/15 et déclaration d'usage de l'IA
+|\  
+| * db3e835 KAN-38 : résultats finaux 15/15, état Jira et déclaration d'usage de l'IA dans le README
+|/  
+*   5f908fe Fusion KAN-16 : adresse de livraison dans Mes commandes
+|\  
+| * e90b65a KAN-16 : afficher l’adresse de livraison dans Mes commandes
+|/  
 *   5388950 Fusion KAN-38 : dossier d'évaluation Jira, Git et Xray
 |\  
 | * c5b80fd KAN-38 : dossier d'évaluation (backlog, CSV Jira, tests Xray, résultats réels, validation)
@@ -87,10 +92,4 @@ Un assistant IA (Claude, Anthropic) a aidé à rédiger les fichiers de planific
 |/|   
 | * 7495a51 KAN-12 Restreindre le code postal à 4 chiffres (format tunisien)
 |/  
-* bd9dfbe Handle unavailable external product images
-* bfe300b Display delivery details alongside stored orders
-* 38fc0ae Show persisted customer orders and remove unavailable social sign-in
-* 52b85b6 Deploy SfaxStore on Vercel with PostgreSQL API and persistent images
-* dd13b08 Persist authentication users in PostgreSQL
-* 62ffcc1 Map PostgreSQL date columns explicitly
 ```
