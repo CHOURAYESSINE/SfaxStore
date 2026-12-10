@@ -1,7 +1,7 @@
 # Préparation de la validation – questions probables et où cliquer
 
 Jira : `https://yessine1choura.atlassian.net` → projet **KAN** (tableau Scrum). GitHub : `https://github.com/CHOURAYESSINE/SfaxStore`.
-Équipe : **Yessine Choura** et **Nour Maazoun** (binôme ; la grille prévoit 3 membres, à signaler au professeur dès le début).
+Équipe : **Yessine Choura** et **Nour Maazoun** (binôme).
 
 | # | Question probable | Réponse courte | Où cliquer pour le montrer |
 |---|---|---|---|
@@ -28,7 +28,7 @@ Jira : `https://yessine1choura.atlassian.net` → projet **KAN** (tableau Scrum)
 
 ## Plan des 6 diapos (5 minutes, ~50 s chacune)
 
-Le deck `SfaxStore_presentation.pptx` suit déjà ce plan ; mettre à jour la diapo 5 avec les chiffres ci-dessous.
+Version finale : `SfaxStore-Evaluation-2-final-6diapos.pptx`. Yessine présente les diapos 1 à 3, Nour les diapos 4 à 6. Le tableau ci-dessous donne le contenu de référence de chaque sujet.
 
 | # | Diapo | Contenu | Présente | Démo / capture |
 |---|---|---|---|---|
@@ -36,7 +36,7 @@ Le deck `SfaxStore_presentation.pptx` suit déjà ce plan ; mettre à jour la di
 | 2 | Backlog : 4 Epics, 12 Stories, 43 SP | Format « En tant que… », un GWT (KAN-12), priorités, DoD KAN-38 | Nour | Backlog Jira |
 | 3 | 2 sprints avec objectif | Sprint Goals, sous-tâches Backend/Frontend/Test, 56 h chacun, Burndown et Vélocité | Nour | Burndown Sprint 1 |
 | 4 | Lien Jira–Git | Branches `feature/KAN-xx`, commits `KAN-xx :`, fusions `--no-ff`, graphe git log | Yessine | `git log --oneline --graph` |
-| 5 | Xray : 15 tests, 1 plan, 2 exécutions | Positifs/négatifs/limites, couverture 12/12 ; **14 PASS, 1 FAIL (KAN-31)**, correctif KAN-16 prêt | Nour | KAN-35, Test Run KAN-31 |
-| 6 | Bilan, limites et IA responsable | Acquis, limites (tests sur instance locale, historique ancien sans clés), déclaration d'usage de l'IA | Yessine | — |
+| 5 | Xray : 15 tests, 1 plan, 2 exécutions | Positifs/négatifs/limites, couverture 12/12 ; 1er passage 14 PASS, 1 FAIL (KAN-31) ; après KAN-16 : **15/15 PASS** | Nour | KAN-35, Test Run KAN-31 |
+| 6 | Bilan, limites et IA responsable | Acquis, limites (tests sur instance locale, historique ancien sans clés), bonus IA KAN-78 (F1 rupture 0,940 contre 0,926 pour la règle à seuil), déclaration d'usage de l'IA | Yessine | — |
 
-> Si le professeur exige 3 orateurs, signaler que l'équipe réelle est un binôme ; la répartition 3-3 diapos garantit que chacun parle autant.
+> La répartition 3-3 diapos garantit que chacun parle autant.

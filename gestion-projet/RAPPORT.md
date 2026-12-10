@@ -41,14 +41,14 @@ Un assistant IA (Claude, Anthropic) a aidé à rédiger les fichiers de planific
 
 ## État final de Jira et Xray (10/12, 20 h 30)
 - 36 sous-tâches KAN-39..74 avec parent, responsable et estimation : Yessine 17 / 56 h, Nour 19 / 56 h. Toutes sont en Terminé.
-- **Sprint 1** (KAN-8..13, 21 SP) et **Sprint 2** (KAN-14..19, 22 SP) sont fermés avec toutes leurs cartes en Terminé. Les rapports Vélocité et Burndown sont disponibles et les captures ont été faites par l'équipe pour la diapo 3.
+- **Sprint 1** (KAN-8..13, 21 SP) et **Sprint 2** (KAN-14..19, 22 SP) sont fermés avec toutes leurs cartes en Terminé. Les rapports Vélocité et Burndown sont disponibles et les captures ont été faites par l'équipe. Jira compte 19 SP pour le Sprint 2, parce que KAN-16 (3 SP) a été terminée avant le démarrage du sprint ; le total est bien de 43 SP.
 - Xray : préconditions P1–P3 créées (KAN-75, KAN-76, KAN-77). Test Plan KAN-35 avec 15 tests, exécutions KAN-36 (Sprint 1) et KAN-37 (Sprint 2), 15/15 PASS saisis par l'équipe (KAN-31 : FAIL puis PASS après KAN-16). KAN-35, 36 et 37 sont en Terminé.
 - La DoD KAN-38 est en Terminé. La sous-tâche d'exemple KAN-3 est supprimée.
 - Le bonus IA est suivi par la story **KAN-78** (Epic Administration KAN-7).
-- L'équipe réelle est un **binôme** (Yessine Choura et Nour Maazoun), alors que la grille prévoit 3 membres. Toutes les tâches ont été réparties entre les deux.
+- L'équipe est un **binôme** : Yessine Choura et Nour Maazoun. Toutes les tâches ont été réparties entre les deux.
 
 ## À faire À LA MAIN
-1. Répéter l'oral de 5 minutes : Yessine présente les diapos 1, 4 et 6, Nour les diapos 2, 3 et 5. Ajouter si possible la figure `ia/rupture/matrices_confusion.png` à la diapo des résultats pour le bonus.
+1. Répéter l'oral de 5 minutes avec la version finale en 6 diapos : Yessine présente les diapos 1 à 3, Nour les diapos 4 à 6. Ajouter si possible la figure `ia/rupture/matrices_confusion.png` à la diapo des résultats pour le bonus.
 
 ## git log --oneline --graph -20 (master, 10/12 20 h 30)
 ```
