@@ -38,9 +38,22 @@ public class ProductsController(SfaxStoreDbContext db) : ControllerBase
         return product is null ? NotFound() : Ok(ToDto(product));
     }
 
+    private static string? ValidateProduct(ProductRequest request)
+    {
+        if (string.IsNullOrWhiteSpace(request.Name)) return "Product name is required.";
+        if (request.Price < 0) return "Price must be zero or positive.";
+        if (request.Stock < 0) return "Stock must be zero or positive.";
+        return null;
+    }
+
     [HttpPost]
     public async Task<ActionResult<ProductDto>> CreateProduct(ProductRequest request)
     {
+        if (ValidateProduct(request) is { } createError)
+        {
+            return BadRequest(createError);
+        }
+
         if (!await db.Categories.AnyAsync(category => category.Id == request.CategoryId))
         {
             return BadRequest("Category does not exist.");
@@ -67,6 +80,11 @@ public class ProductsController(SfaxStoreDbContext db) : ControllerBase
     [HttpPut("{id:int}")]
     public async Task<ActionResult<ProductDto>> UpdateProduct(int id, ProductRequest request)
     {
+        if (ValidateProduct(request) is { } updateError)
+        {
+            return BadRequest(updateError);
+        }
+
         var product = await db.Products.Include(item => item.Category).FirstOrDefaultAsync(item => item.Id == id);
         if (product is null)
         {
