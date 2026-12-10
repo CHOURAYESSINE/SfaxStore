@@ -1,0 +1,21 @@
+name: API .NET build
+
+on:
+  pull_request:
+    paths:
+      - 'SfaxStore.Api/**'
+      - '.github/workflows/dotnet-build.yml'
+  push:
+    branches: [master]
+    paths:
+      - 'SfaxStore.Api/**'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - run: dotnet build SfaxStore.Api/SfaxStore.Api.csproj --configuration Release
