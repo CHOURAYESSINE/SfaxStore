@@ -29,6 +29,8 @@ export class AdminProductsComponent implements OnInit {
   editingProduct: AdminProduct | null = null;
   showForm = false;
   message = '';
+  /** KAN-78 : risque de rupture sous 7 jours, par identifiant produit. */
+  stockRisk: Record<number, { probabilite: number; risque: number }> = {};
 
   productForm = this.fb.group({
     name: ['', [Validators.required, Validators.minLength(3)]],
@@ -42,6 +44,16 @@ export class AdminProductsComponent implements OnInit {
   ngOnInit(): void {
     this.loadCategories();
     this.loadProducts();
+    this.loadStockRisk();
+  }
+
+  loadStockRisk(): void {
+    this.http
+      .get<{ produits: { productId: number; probabilite: number; risque: number }[] }>(environment.apiUrl + '/stock-risk')
+      .subscribe({
+        next: (r) => (this.stockRisk = Object.fromEntries(r.produits.map((p) => [p.productId, { probabilite: p.probabilite, risque: p.risque }]))),
+        error: () => (this.stockRisk = {}),
+      });
   }
 
   loadCategories(): void {

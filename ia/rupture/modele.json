@@ -1,0 +1,53 @@
+{
+ "version": "KAN-78-1",
+ "variables": [
+  "stock_actuel",
+  "ventes_moy_jour",
+  "horizon_jours",
+  "commandes_en_cours",
+  "promotion",
+  "saison_haute",
+  "log_couverture"
+ ],
+ "moyennes": [
+  34.371905,
+  2.739157,
+  5.392381,
+  3.303333,
+  0.215238,
+  0.318095,
+  0.621277
+ ],
+ "ecarts_types": [
+  34.211795,
+  2.630817,
+  2.104268,
+  3.674868,
+  0.410987,
+  0.465737,
+  1.872451
+ ],
+ "coefficients": [
+  -2.489015,
+  1.22979,
+  0.630586,
+  0.37113,
+  0.739983,
+  0.709657,
+  -6.746844
+ ],
+ "ordonnee": -2.839021,
+ "seuil": 0.5,
+ "controle": {
+  "entree": {
+   "stock_actuel": "88",
+   "ventes_moy_jour": "2.38",
+   "delai_reappro_jours": "8",
+   "commandes_en_cours": "4",
+   "promotion": "0",
+   "saison_haute": "0",
+   "rupture_7j": "0"
+  },
+  "proba_attendue": 1.9e-05
+ }
+}

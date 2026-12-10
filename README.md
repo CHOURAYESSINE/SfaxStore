@@ -275,16 +275,22 @@ Remarque : Firebase Hosting déploie le front-end Angular. Le back-end .NET doit
 
 Le dossier d'évaluation est dans [`gestion-projet/`](gestion-projet/) : backlog et sprints, tests Xray, résultats réels des tests (15 PASS / 0 FAIL sur `master`), préparation à l'oral et [`RAPPORT.md`](gestion-projet/RAPPORT.md). Projet Jira : KAN. Chaque branche suit `feature/KAN-xx-description`, chaque commit commence par sa clé Jira et chaque fusion dans `master` se fait avec `git merge --no-ff`.
 
+## 🔮 Bonus IA : risque de rupture de stock (KAN-78)
+
+Une régression logistique prédit si un produit risque d'être en rupture dans les 7 prochains jours. Elle est entraînée sur des données **synthétiques** documentées, avec un jeu d'entraînement et un jeu de test séparés. Sur 900 produits de test : précision 0,946, rappel 0,934, F1 0,940 pour la classe rupture, contre un F1 de 0,926 pour une règle à seuil. Le modèle est exposé par `GET /api/stock-risk` (réservé à l'ADMIN) et affiché dans la colonne « Stock-out risk (7 d) » du back-office. Protocole, matrice de confusion, analyse des erreurs et limites : [`ia/rupture/RAPPORT_IA.md`](ia/rupture/RAPPORT_IA.md).
+
 ## 🤖 Déclaration d'usage de l'IA
 
 Un assistant IA (Claude, d'Anthropic) a été utilisé pour :
 - rédiger les fichiers de planification (backlog, sous-tâches, cas de test Xray) à partir des tickets Jira existants ;
 - écrire le script de test automatisé (`gestion-projet/qa/`) et proposer les correctifs KAN-16, KAN-17 et KAN-19 ;
 - créer les sous-tâches Jira et mettre à jour leurs statuts depuis le compte de Yessine.
+- générer les données synthétiques, entraîner et valider le modèle de risque de rupture, puis l'intégrer à l'API et au back-office (KAN-78).
 
 Règles suivies (IA responsable) :
 - tout le code proposé a été relu, compilé (`ng build`) et testé (`ng test`, Playwright) avant la fusion ;
 - les statuts PASS/FAIL viennent uniquement d'exécutions réelles observées, avec captures dans `gestion-projet/preuves/` ;
+- les métriques du modèle viennent d'un jeu de test jamais vu à l'entraînement ; les données sont synthétiques et déclarées comme telles, sans donnée personnelle ;
 - aucune donnée personnelle réelle, aucun mot de passe ni aucune clé dans le dépôt ; aucun mot de passe saisi sur la production ;
 - le travail de chaque membre est poussé avec son propre compte (KAN-16 a été poussé et fusionné par Nour).
 

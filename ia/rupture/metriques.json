@@ -1,0 +1,126 @@
+{
+ "jeu": {
+  "total": 3000,
+  "entrainement": 2100,
+  "test": 900,
+  "part_rupture_entrainement": 0.353,
+  "part_rupture_test": 0.352
+ },
+ "modele_test": {
+  "matrice": {
+   "VN": 566,
+   "FP": 17,
+   "FN": 21,
+   "VP": 296
+  },
+  "precision_rupture": 0.946,
+  "rappel_rupture": 0.934,
+  "f1_rupture": 0.94,
+  "exactitude": 0.958
+ },
+ "regle_seuil_test": {
+  "matrice": {
+   "VN": 565,
+   "FP": 18,
+   "FN": 28,
+   "VP": 289
+  },
+  "precision_rupture": 0.941,
+  "rappel_rupture": 0.912,
+  "f1_rupture": 0.926,
+  "exactitude": 0.949
+ },
+ "modele_entrainement": {
+  "matrice": {
+   "VN": 1320,
+   "FP": 39,
+   "FN": 57,
+   "VP": 684
+  },
+  "precision_rupture": 0.946,
+  "rappel_rupture": 0.923,
+  "f1_rupture": 0.934,
+  "exactitude": 0.954
+ },
+ "faux_positifs": {
+  "nombre": 17,
+  "part_promotion": 0.18,
+  "part_saison_haute": 0.41,
+  "log_couverture_mediane": 0.02,
+  "part_proche_seuil(|log_couverture|<0.3)": 0.82,
+  "exemples": [
+   {
+    "stock_actuel": "18",
+    "ventes_moy_jour": "1.8",
+    "delai_reappro_jours": "6",
+    "commandes_en_cours": "4",
+    "promotion": "1",
+    "saison_haute": "0",
+    "proba": 0.54
+   },
+   {
+    "stock_actuel": "13",
+    "ventes_moy_jour": "1.7",
+    "delai_reappro_jours": "7",
+    "commandes_en_cours": "3",
+    "promotion": "0",
+    "saison_haute": "0",
+    "proba": 0.58
+   },
+   {
+    "stock_actuel": "21",
+    "ventes_moy_jour": "2.67",
+    "delai_reappro_jours": "14",
+    "commandes_en_cours": "3",
+    "promotion": "0",
+    "saison_haute": "1",
+    "proba": 0.8
+   }
+  ]
+ },
+ "faux_negatifs": {
+  "nombre": 21,
+  "part_promotion": 0.19,
+  "part_saison_haute": 0.29,
+  "log_couverture_mediane": 0.26,
+  "part_proche_seuil(|log_couverture|<0.3)": 0.52,
+  "exemples": [
+   {
+    "stock_actuel": "16",
+    "ventes_moy_jour": "1.83",
+    "delai_reappro_jours": "7",
+    "commandes_en_cours": "4",
+    "promotion": "0",
+    "saison_haute": "0",
+    "proba": 0.49
+   },
+   {
+    "stock_actuel": "25",
+    "ventes_moy_jour": "2.15",
+    "delai_reappro_jours": "9",
+    "commandes_en_cours": "2",
+    "promotion": "0",
+    "saison_haute": "1",
+    "proba": 0.29
+   },
+   {
+    "stock_actuel": "26",
+    "ventes_moy_jour": "2.7",
+    "delai_reappro_jours": "4",
+    "commandes_en_cours": "3",
+    "promotion": "1",
+    "saison_haute": "1",
+    "proba": 0.29
+   }
+  ]
+ },
+ "coefficients_standardises": {
+  "stock_actuel": -2.489,
+  "ventes_moy_jour": 1.23,
+  "horizon_jours": 0.631,
+  "commandes_en_cours": 0.371,
+  "promotion": 0.74,
+  "saison_haute": 0.71,
+  "log_couverture": -6.747
+ }
+}
