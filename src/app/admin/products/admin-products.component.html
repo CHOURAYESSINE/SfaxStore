@@ -88,6 +88,7 @@
           <th class="px-4 py-3">Price</th>
           <th class="px-4 py-3">Stock</th>
           <th class="px-4 py-3">Status</th>
+          <th class="px-4 py-3" title="Classification IA (KAN-78) : rupture probable dans les 7 prochains jours">Stock-out risk (7 d)</th>
           <th class="px-4 py-3">Actions</th>
         </tr>
       </thead>
@@ -103,6 +104,14 @@
             <span class="rounded-full px-2 py-1 text-xs font-semibold" [class.bg-red-100]="product.stock <= 5" [class.text-red-700]="product.stock <= 5" [class.bg-green-100]="product.stock > 5" [class.text-green-700]="product.stock > 5">
               {{ product.stock > 0 ? (product.stock <= 5 ? 'Low stock' : 'Available') : 'Out of stock' }}
             </span>
+          </td>
+          <td class="px-4 py-3" data-testid="stock-risk">
+            <ng-container *ngIf="stockRisk[product.id] as risk; else noRisk">
+              <span class="rounded-full px-2 py-1 text-xs font-semibold" [class.bg-red-100]="risk.risque === 1" [class.text-red-700]="risk.risque === 1" [class.bg-gray-100]="risk.risque === 0" [class.text-gray-700]="risk.risque === 0">
+                {{ risk.risque === 1 ? 'At risk' : 'No risk' }} · {{ risk.probabilite * 100 | number: '1.0-0' }} %
+              </span>
+            </ng-container>
+            <ng-template #noRisk><span class="text-xs text-gray-400">n/a</span></ng-template>
           </td>
           <td class="px-4 py-3">
             <div class="flex gap-2">
