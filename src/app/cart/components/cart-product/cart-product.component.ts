@@ -1,3 +1,4 @@
+import { NgIf } from '@angular/common';
 import { Component, EventEmitter, Input, OnInit, Output, inject } from '@angular/core';
 import { CartProduct } from '../../../shared/models/cart-product';
 import { TndCurrencyPipe } from '../../../shared/pipes/tnd-currency.pipe';
@@ -6,7 +7,7 @@ import { FavoritesService } from '../../../core/services/favorites.service';
 @Component({
   standalone: true,
   selector: 'app-cart-product',
-  imports: [TndCurrencyPipe],
+  imports: [NgIf, TndCurrencyPipe],
   templateUrl: './cart-product.component.html',
 })
 export class CartProductComponent implements OnInit {
@@ -36,7 +37,7 @@ export class CartProductComponent implements OnInit {
     }
 
     if (result > stock) {
-      result = stock;
+      result = Math.max(stock, 1);
     }
 
     this.cartProduct.quantity = result;
@@ -54,6 +55,10 @@ export class CartProductComponent implements OnInit {
     );
     localStorage.setItem('cart-products', JSON.stringify(filteredCartProducts));
     this.updateCartEvent.emit();
+  }
+
+  get isAtStockLimit(): boolean {
+    return this.cartProduct.quantity >= this.cartProduct.product.stock;
   }
 
   private updateTotal() {
