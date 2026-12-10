@@ -1,0 +1,37 @@
+Summary,Issue Type,Parent,Assignee,Original Estimate,Original Estimate (secondes)
+KAN-8 Backend – Recherche par nom/description (API produits),Subtask,KAN-8,nour maazoun,3h,10800
+KAN-8 Frontend – Barre de recherche et compteur de résultats,Subtask,KAN-8,nour maazoun,3h,10800
+KAN-8 Test – Exécuter T01 (KAN-20),Subtask,KAN-8,nour maazoun,2h,7200
+KAN-9 Backend – Endpoint détail produit,Subtask,KAN-9,nour maazoun,2h,7200
+KAN-9 Frontend – Page fiche produit,Subtask,KAN-9,nour maazoun,4h,14400
+KAN-9 Test – Exécuter T02 (KAN-21),Subtask,KAN-9,nour maazoun,2h,7200
+KAN-10 Backend – Vérifier l'identifiant produit des favoris,Subtask,KAN-10,nour maazoun,1h,3600
+KAN-10 Frontend – Service favoris persistant et page Favoris,Subtask,KAN-10,nour maazoun,3h,10800
+KAN-10 Test – Exécuter T03 (KAN-22),Subtask,KAN-10,nour maazoun,2h,7200
+KAN-11 Backend – Exposer et contrôler le stock produit,Subtask,KAN-11,Yessine Choura,3h,10800
+KAN-11 Frontend – Quantité bornée et total de ligne,Subtask,KAN-11,Yessine Choura,6h,21600
+"KAN-11 Test – Exécuter T04 et T05 (KAN-23, KAN-24)",Subtask,KAN-11,Yessine Choura,3h,10800
+KAN-12 Backend – Contrôle serveur des champs de livraison,Subtask,KAN-12,Yessine Choura,3h,10800
+KAN-12 Frontend – Validation du code postal à 4 chiffres,Subtask,KAN-12,Yessine Choura,3h,10800
+"KAN-12 Test – Exécuter T06 et T07 (KAN-25, KAN-26)",Subtask,KAN-12,Yessine Choura,2h,7200
+KAN-13 Backend – Enregistrement transactionnel de la commande,Subtask,KAN-13,nour maazoun,6h,21600
+KAN-13 Frontend – Étape paiement et écran de confirmation,Subtask,KAN-13,Yessine Choura,4h,14400
+KAN-13 Test – Exécuter T08 (KAN-27),Subtask,KAN-13,Yessine Choura,3h,10800
+KAN-14 Backend – Connexion et session sécurisée,Subtask,KAN-14,nour maazoun,3h,10800
+KAN-14 Frontend – Formulaire de connexion et message d'erreur,Subtask,KAN-14,nour maazoun,3h,10800
+"KAN-14 Test – Exécuter T09 et T10 (KAN-28, KAN-29)",Subtask,KAN-14,nour maazoun,2h,7200
+KAN-15 Backend – Commandes filtrées sur l'utilisateur connecté,Subtask,KAN-15,nour maazoun,5h,18000
+KAN-15 Frontend – Page My Orders,Subtask,KAN-15,nour maazoun,5h,18000
+KAN-15 Test – Exécuter T11 (KAN-30),Subtask,KAN-15,nour maazoun,3h,10800
+KAN-16 Backend – Renvoyer l'adresse de livraison avec la commande,Subtask,KAN-16,nour maazoun,2h,7200
+KAN-16 Frontend – Bloc Delivery address dans My Orders,Subtask,KAN-16,nour maazoun,3h,10800
+KAN-16 Test – Exécuter T12 (KAN-31) avant et après correctif,Subtask,KAN-16,nour maazoun,2h,7200
+KAN-17 Backend – Contrôle du rôle ADMIN sur l'API (403),Subtask,KAN-17,Yessine Choura,3h,10800
+"KAN-17 Frontend – roleGuard, page Unauthorized et tests unitaires",Subtask,KAN-17,Yessine Choura,3h,10800
+KAN-17 Test – Exécuter T13 (KAN-32),Subtask,KAN-17,Yessine Choura,2h,7200
+"KAN-18 Backend – Validation nom, prix et stock du produit",Subtask,KAN-18,Yessine Choura,5h,18000
+KAN-18 Frontend – Formulaire produit avec catégorie,Subtask,KAN-18,Yessine Choura,5h,18000
+KAN-18 Test – Exécuter T14 (KAN-33),Subtask,KAN-18,Yessine Choura,3h,10800
+KAN-19 Backend – Liste des commandes admin et statut,Subtask,KAN-19,Yessine Choura,3h,10800
+KAN-19 Frontend – Tableau des commandes et filtre par statut,Subtask,KAN-19,Yessine Choura,3h,10800
+KAN-19 Test – Exécuter T15 (KAN-34),Subtask,KAN-19,Yessine Choura,2h,7200

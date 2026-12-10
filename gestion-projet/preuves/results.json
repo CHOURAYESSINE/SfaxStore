@@ -1,0 +1,107 @@
+[
+ {
+  "id": "KAN-20 T01",
+  "story": "KAN-8",
+  "obtained": "« 1 product(s) found », produits affichés : Clavier QA",
+  "status": "PASS",
+  "shot": "/tmp/qa/ev/T01.png"
+ },
+ {
+  "id": "KAN-21 T02",
+  "story": "KAN-9",
+  "obtained": "Catalogue : « Clavier QA Accessoires QA 3 in stock 0 reviews 100.00 D 115.00 D » ; fiche : « Clavier QA », prix 100.00 D",
+  "status": "PASS",
+  "shot": "/tmp/qa/ev/T02.png"
+ },
+ {
+  "id": "KAN-22 T03",
+  "story": "KAN-10",
+  "obtained": "Après rechargement de /favorites, « Clavier QA » est présent.",
+  "status": "PASS",
+  "shot": "/tmp/qa/ev/T03.png"
+ },
+ {
+  "id": "KAN-23 T04",
+  "story": "KAN-11",
+  "obtained": "Quantité 1, clic sur « − » : quantité 1. Ligne : 100.00 D",
+  "status": "PASS",
+  "shot": "/tmp/qa/ev/T04.png"
+ },
+ {
+  "id": "KAN-24 T05",
+  "story": "KAN-11",
+  "obtained": "Panier à 2, clic + : quantité 3 ; nouveau clic : quantité 3, bouton + désactivé (« Stock maximum atteint »), montants ligne : 300.00 D / 3 × 100.00 D",
+  "status": "PASS",
+  "shot": "/tmp/qa/ev/T05.png"
+ },
+ {
+  "id": "KAN-25 T06",
+  "story": "KAN-12",
+  "obtained": "Code postal 3000 : 0 champ invalide, « Continue to Payment » actif, étape paiement affichée",
+  "status": "PASS",
+  "shot": "/tmp/qa/ev/T06.png"
+ },
+ {
+  "id": "KAN-26 T07",
+  "story": "KAN-12",
+  "obtained": "Code postal 300 : message « ZIP code must contain exactly 4 digits », reste à la livraison",
+  "status": "PASS",
+  "shot": "/tmp/qa/ev/T07.png"
+ },
+ {
+  "id": "KAN-27 T08",
+  "story": "KAN-13",
+  "obtained": "URL /PaymentSuccess, « Order #1 saved. » ; historique : « Order #1 PENDING Dec 10, 2026, 4:30:19 PM · Payment on delivery Clavier QA × 1 — 100.00 D  »",
+  "status": "PASS",
+  "shot": "/tmp/qa/ev/T08.png ; /tmp/qa/ev/T08_historique.png"
+ },
+ {
+  "id": "KAN-28 T09",
+  "story": "KAN-14",
+  "obtained": "Après connexion : URL / ; /orders affiche « My Orders »",
+  "status": "PASS",
+  "shot": "/tmp/qa/ev/T09.png"
+ },
+ {
+  "id": "KAN-29 T10",
+  "story": "KAN-14",
+  "obtained": "Message « Invalid email or password. Please try again. » ; /orders redirige vers /sign-in",
+  "status": "PASS",
+  "shot": "/tmp/qa/ev/T10.png"
+ },
+ {
+  "id": "KAN-30 T11",
+  "story": "KAN-15",
+  "obtained": "Avant : Order #1, Total: 108.00 D ; après reconnexion : Order #1, Total: 108.00 D",
+  "status": "PASS",
+  "shot": "/tmp/qa/ev/T11.png"
+ },
+ {
+  "id": "KAN-31 T12",
+  "story": "KAN-16",
+  "obtained": "Commande affichée sans adresse : « Order #1 PENDING Dec 10, 2026, 4:30:19 PM · Payment on delivery Clavier QA × 1 — 100.00 D Total: 108.00 D »",
+  "status": "FAIL",
+  "shot": "/tmp/qa/ev/T12.png"
+ },
+ {
+  "id": "KAN-32 T13",
+  "story": "KAN-17",
+  "obtained": "Session USER sur /admin/dashboard : URL /unauthorized, « ACCESS DENIED Unauthorized area »",
+  "status": "PASS",
+  "shot": "/tmp/qa/ev/T13.png"
+ },
+ {
+  "id": "KAN-33 T14",
+  "story": "KAN-18",
+  "obtained": "Ligne créée : «  Tapis de souris QA 3465 Accessoires QA 25.00 D 10 Available Edit Delete »",
+  "status": "PASS",
+  "shot": "/tmp/qa/ev/T14.png"
+ },
+ {
+  "id": "KAN-34 T15",
+  "story": "KAN-19",
+  "obtained": "Ligne : « #1 Test Client Test Client · 20000000 10 rue Test, Sfax 3000, Tunisia client@example.test Dec 10, 2026, 4:30:1 », statut sélectionné PENDING",
+  "status": "PASS",
+  "shot": "/tmp/qa/ev/T15.png"
+ }
+]

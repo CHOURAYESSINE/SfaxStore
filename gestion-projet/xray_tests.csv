@@ -1,0 +1,36 @@
+Test ID;Summary;Action;Data;Expected Result;Story liée;Type;Précondition;Clé Jira existante
+T01;Rechercher un produit par mot-clé [KAN-8];Ouvrir l'accueil;URL /;Le catalogue s'affiche;KAN-8;Positif;P1;KAN-20
+T01;;Saisir le mot-clé dans la barre de recherche et appuyer sur Entrée;Clavier QA;« 1 product(s) found » et seul « Clavier QA » est affiché;;;;
+T02;Afficher la fiche produit avec le même prix [KAN-9];Rechercher le produit repère;Clavier QA;La carte affiche le prix 100.00 D;KAN-9;Positif;P1;KAN-21
+T02;;Cliquer sur la carte du produit;—;La fiche affiche le nom « Clavier QA » et le prix 100.00 D, identiques au catalogue;;;;
+T03;Conserver un favori après rechargement [KAN-10];Ouvrir la fiche du produit non favori;Clavier QA;Le bouton « Add to favorites » est affiché;KAN-10;Positif;P1;KAN-22
+T03;;Cliquer sur le bouton favori;—;Le produit est marqué favori;;;;
+T03;;Ouvrir /favorites puis recharger la page;F5;« Clavier QA » est toujours présent;;;;
+T04;Refuser une quantité inférieure à 1 [KAN-11];Ajouter le produit au panier et ouvrir /cart;Clavier QA, quantité 1, prix 100 D;Quantité 1, ligne 100.00 D;KAN-11;Limite basse;P1;KAN-23
+T04;;Cliquer sur « − »;—;La quantité reste 1 et le total de ligne reste 100.00 D;;;;
+T05;Plafonner la quantité au stock disponible [KAN-11];Mettre 2 « Clavier QA » au panier;stock 3, prix 100 D;Quantité 2;KAN-11;Limite haute;P1;KAN-24
+T05;;Cliquer sur « + »;—;Quantité 3, total de ligne 300.00 D (3 × 100.00 D);;;;
+T05;;Cliquer de nouveau sur « + »;—;La quantité reste 3, le bouton « + » est désactivé (« Stock maximum atteint »);;;;
+T06;Accepter un code postal de 4 chiffres [KAN-12];Avec un panier rempli, ouvrir /checkout;—;Le formulaire Livraison s'affiche;KAN-12;Limite acceptée;P1;KAN-25
+T06;;Saisir les coordonnées fictives;Test Client, client@example.test, 20000000, 10 rue Test, Sfax, code postal 3000;Aucun champ signalé invalide;;;;
+T06;;Cliquer sur « Continue to Payment »;—;L'étape Paiement s'affiche;;;;
+T07;Refuser un code postal de 3 chiffres [KAN-12];Saisir les mêmes coordonnées que T06 avec un code postal de 3 chiffres;code postal 300;Le champ code postal est signalé : « ZIP code must contain exactly 4 digits »;KAN-12;Négatif / limite rejetée;P1;KAN-26
+T07;;Cliquer sur « Continue to Payment »;—;On reste à l'étape Livraison;;;;
+T08;Confirmer une commande et la retrouver dans l'historique [KAN-13];Se connecter avec le compte USER de test;client.qa@example.test;Session ouverte;KAN-13;Positif;P1, P2 (instance de test);KAN-27
+T08;;Ajouter « Clavier QA », saisir l'adresse de T06, continuer;code postal 3000;Étape Paiement affichée;;;;
+T08;;Cliquer sur « Complete Order »;—;/PaymentSuccess affiche « Order #n saved. »;;;;
+T08;;Ouvrir « My Orders »;—;La commande #n figure dans l'historique;;;;
+T09;Se connecter avec des identifiants valides [KAN-14];Ouvrir /sign-in, saisir l'email et le mot de passe du compte USER;client.qa@example.test / mot de passe de test;Redirection vers l'accueil, nom affiché dans la barre;KAN-14;Positif;P2;KAN-28
+T09;;Ouvrir « My Orders »;/orders;La page « My Orders » s'ouvre;;;;
+T10;Refuser un mot de passe erroné [KAN-14];Saisir l'email du compte et un mauvais mot de passe;Erreur-QA-2026!;Message « Invalid email or password. Please try again. »;KAN-14;Négatif;P2;KAN-29
+T10;;Ouvrir /orders;—;Redirection vers /sign-in : la session reste fermée;;;;
+T11;Retrouver sa commande après reconnexion [KAN-15];Ouvrir « My Orders » et relever numéro et total;—;La commande et son total sont affichés;KAN-15;Positif;P2 + commande de T08;KAN-30
+T11;;Se déconnecter puis se reconnecter;compte USER;Session rouverte;;;;
+T11;;Ouvrir « My Orders »;—;Même numéro et même total qu'avant la déconnexion;;;;
+T12;Afficher l'adresse de livraison dans l'historique [KAN-16];Se connecter avec le compte USER et ouvrir « My Orders »;—;La commande est listée;KAN-16;Positif;P2 + commande livrable au 10 rue Test, 3000 Sfax;KAN-31
+T12;;Lire le bloc de la commande;—;L'adresse affichée est « 10 rue Test, 3000 Sfax »;;;;
+T13;Refuser le back-office à un USER [KAN-17];Avec une session USER, ouvrir l'URL du tableau de bord admin;/admin/dashboard;Redirection vers /unauthorized, « Access denied »;KAN-17;Négatif;P2;KAN-32
+T14;Créer un produit dans une catégorie [KAN-18];Avec la session ADMIN, ouvrir Produits puis « Add product »;—;Le formulaire produit s'affiche;KAN-18;Positif;P3;KAN-33
+T14;;Remplir et enregistrer;Tapis de souris QA, catégorie Accessoires QA, 25 D, stock 10;Le produit apparaît dans la liste avec la catégorie Accessoires QA;;;;
+T15;Consulter les commandes et leur statut côté admin [KAN-19];Avec la session ADMIN, ouvrir Commandes;/admin/orders;La commande repère est listée avec client, adresse, total;KAN-19;Positif;P3 + commande de T08;KAN-34
+T15;;Lire la colonne Statut;—;Le statut connu (PENDING) est affiché;;;;
