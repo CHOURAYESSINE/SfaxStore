@@ -13,6 +13,11 @@ import { TndCurrencyPipe } from '../shared/pipes/tnd-currency.pipe';
   <article *ngFor="let order of orders" class="rounded-lg border p-5 mb-4">
     <div class="flex justify-between flex-wrap gap-2"><h2 class="font-semibold">Order #{{order.id}}</h2><span>{{order.status}}</span></div>
     <p class="text-sm text-gray-500">{{order.createdAt | date:'medium'}} · Payment on delivery</p>
+    <div *ngIf="order.shippingInfo as shipping" class="mt-3 rounded-md bg-gray-50 p-3 text-sm text-gray-700" data-testid="order-shipping">
+      <p class="font-medium">Delivery address</p>
+      <p>{{shipping.fullName}} · {{shipping.phone}}</p>
+      <p>{{shipping.address}}, {{shipping.zipCode}} {{shipping.city}}, {{shipping.country}}</p>
+    </div>
     <ul class="my-3"><li *ngFor="let item of order.items">{{item.product?.name}} × {{item.quantity}} — {{item.unitPrice | tndCurrency}}</li></ul>
     <p class="font-semibold">Total: {{order.totalAmount | tndCurrency}}</p>
   </article>
