@@ -54,7 +54,7 @@ export class CheckoutComponent implements OnInit {
       phone: ['', [Validators.required, Validators.pattern(/^[\d\s\-+()]+$/)]],
       address: ['', [Validators.required, Validators.minLength(5)]],
       city: ['', [Validators.required]],
-      zipCode: ['', [Validators.required, Validators.pattern(/^\d{4,5}$/)]],
+      zipCode: ['', [Validators.required, Validators.pattern(/^\d{4}$/)]],
       country: ['Tunisia', [Validators.required]],
     });
   }
@@ -99,6 +99,7 @@ export class CheckoutComponent implements OnInit {
       if (field.errors['required']) return `${this.getFieldLabel(fieldName)} is required`;
       if (field.errors['email']) return 'Please enter a valid email';
       if (field.errors['minlength']) return `${this.getFieldLabel(fieldName)} is too short`;
+      if (field.errors['pattern'] && fieldName === 'zipCode') return 'ZIP code must contain exactly 4 digits';
       if (field.errors['pattern']) return `Please enter a valid ${this.getFieldLabel(fieldName).toLowerCase()}`;
     }
     return '';
