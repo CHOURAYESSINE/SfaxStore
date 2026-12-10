@@ -16,6 +16,15 @@ export class AdminOrdersComponent implements OnInit {
 
   orders: Order[] = [];
   statuses: OrderStatus[] = ['PENDING', 'CONFIRMED', 'SHIPPED', 'DELIVERED', 'CANCELLED'];
+  statusFilter: OrderStatus | '' = '';
+
+  get filteredOrders(): Order[] {
+    return this.statusFilter ? this.orders.filter((order) => order.status === this.statusFilter) : this.orders;
+  }
+
+  countByStatus(status: OrderStatus): number {
+    return this.orders.filter((order) => order.status === status).length;
+  }
 
   ngOnInit(): void {
     this.loadOrders();
